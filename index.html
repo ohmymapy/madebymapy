@@ -6,14 +6,24 @@
   <title>maria-león-campos</title>
   <link rel="icon" href="favicon.png" type="image/png" />
   <style>
+    :root{
+      --bg: #f9f7f2;
+      --green: #495d27;
+      --dark-green: #2e3d0f;
+    }
+    * {
+        box-sizing: border-box;
+      }
+
+      html{
+        scroll-behavior: smooth;
+      }
+
     body {
       font-family: serif;
-      background-color: #f9f7f2;
-      color: #495d27;
+      background-color: var(--bg);
+      color: var(--green);
       margin: 0;
-      padding: 120px 40px 40px 40px;
-      box-sizing: border-box;
-      min-height: 100vh;
       opacity: 0;
       animation: fadeIn 0.8s ease-in-out forwards;
     }
@@ -23,192 +33,192 @@
       to { opacity: 1; }
     }
 
-    .container {
-      display: grid;
-      grid-template-columns: 1fr 2fr 1fr;
-      max-width: 1200px;
-      margin: 0 auto;
-      gap: 10px;
-    }
-
-    .header {
-      grid-column: 1 / 4;
-      margin-top: 10px;
-      margin-bottom: 30px;
-    }
-
-    h1 {
-      font-size: 72px;
-      font-weight: normal;
-      margin: 0;
-      padding: 0;
-      margin-left: 10px;
-    }
-
-    .navigation {
-      grid-column: 1 / 2;
+    /* nav*/
+    .nav{
+      position: fixed;
+      top: 32px;
+      right: 72px;
       display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      padding-left: 10px;
-      margin-top: 40px;
+      gap: 20px;
+      z-index: 10;
     }
 
-    .navigation a {
-      color: #415A16;
+    .nav a {
+      color: var(--green);
       text-decoration: none;
-      margin-bottom: 12px;
-      font-size: 24px;
-      line-height: 1.4;
+      font-size: 26px;
       position: relative;
       transition: color 0.2s ease;
     }
 
-    .navigation a::after {
+    .nav a::after{
       content: "";
       position: absolute;
       left: 0;
-      bottom: -2px;
+      bottom: -3px;
       width: 100%;
       height: 1px;
-      background-color: #2e3d0f;
+      background-color: var(--dark-green);
       transform: scaleX(0);
       transform-origin: left;
       transition: transform 0.3s ease;
     }
 
-    .navigation a:hover {
-      color: #2e3d0f;
+    .nav a:hover {
+      color: var(--dark-green);
     }
 
-    .navigation a:hover::after {
+    .nav a:hover::after {
       transform: scaleX(1);
     }
 
-    .center-content {
-      grid-column: 2 / 3;
+    /*hero*/
+    .hero{
+      min-height: 100vh;
       display: flex;
-      justify-content: center;
       align-items: center;
-      margin-top: 0;
+      justify-content: center;
+      padding: 120px 8%;
     }
 
-    .logo {
-      max-width: 450px;
-      height: auto;
+    .hero-content{
+      width: 100%;
+      max-width: 1100px;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      align-items: center;
+      gap: 70px;    
+    }
+    .frog-img {
+      width: 340px;
+      max-width: 100%;
+      justify-self: center;
     }
 
-    .updates {
-      grid-column: 3 / 4;
-      text-align: right;
-      font-style: italic;
-      padding-right: 20px;
-      font-size: 20px;
-    }
-    
-    @media (max-width: 1024px) {
-      .container {
-        grid-template-columns: 1fr 1fr;
-        grid-template-areas:
-          "header header"
-          "nav updates"
-          "center center";
-      }
-      .header {
-        grid-area: header;
-        text-align: center;
-      }
-      h1 {
-        font-size: 64px;
-        margin-left: 0;
-      }
-      .navigation {
-        grid-area: nav;
-        margin-top: 0;
-        align-items: flex-start;
-      }
-      .updates {
-        grid-area: updates;
-        text-align: right;
-        padding-top: 48px;
-      }
-      .center-content {
-        grid-area: center;
-        margin-top: 10px;
-      }
+    .hero-text {
+      text-align: center;
     }
 
-    @media (max-width: 768px) {
-      .container {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 60px 20px 20px 20px;
-        position: relative;
+    h1 {
+      font-size: clamp(54px, 6vw, 82px);
+      font-weight: normal;
+      margin: 0;
+      line-height: 1.05;
+      white-space: nowrap;
+    }
+
+    .subtitle {
+      font-size: clamp(28px, 3vw, 42px);
+      margin-top: 10px;
+      color: var(--green);
+    }
+
+    /* PLACEHOLDER SECTIONS */
+
+    section {
+      min-height: 100vh;
+      padding: 80px 8%;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+    .frog-img {
+            width: 260px;
+    }
+
+      .nav {
+        right: 32px;
+        top: 24px;
+        gap: 14px;
       }
-      h1 {
-        font-size: 52px;
-        text-align: left;
-        margin-left: 0;
-      }
-      .navigation {
-        align-items: flex-start;
-        padding-left: 0;
-        margin-top: 20px;
-      }
-      .navigation a {
+
+      .nav a {
         font-size: 22px;
       }
-      .updates {
-        position: absolute;
-        top: 187px;
-        right: 20px;
-        font-size: 18px;
-        text-align: right;
+
+      .hero-content {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        text-align: center;
       }
-      .center-content {
-        align-self: center;
-        margin-top: 20px;
+
+      .frog-img {
+        width: 220px;
       }
-      .logo {
-        max-width: 300px;
+
+      .hero {
+        padding-top: 140px;
       }
     }
 
-        .updates-title {
-      font-style: italic;
+    @media (max-width: 600px) {
+    .frog-img{
+        width: 210px;
     }
-
-    .update-detail {
-      font-style: normal;
-      font-size: 16px;
-      margin-top: 4px;
-      color: #4a5d28;
+    h1{
+        white-space: normal;
+        font-size: 48px;
     }
+      .nav {
+        position: static;
+        justify-content: center;
+        padding-top: 24px;
+        flex-wrap: wrap;
+      }
 
+      .nav a {
+        font-size: 20px;
+      }
+
+      .hero {
+        min-height: calc(100vh - 80px);
+        padding: 80px 24px;
+      }
+
+      .frog-img {
+        width: 180px;
+      }
+    }
   </style>
 </head>
+
 <body>
-  <div class="container">
-    <div class="header">
-      <h1>Maria León Campos</h1>
-    </div>
+  <nav class="nav">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
 
-    <div class="navigation">
-      <a href="about.html" target="_blank">About</a>
-      <a href="#">Projects</a>
-      <a href="reads.html" target="_blank">Reads</a>
-      <a href="thoughts.html" target="_blank">Thoughts</a>
-      <a href="contact.html" target="_blank">Contact</a>
-    </div>
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <img src="frog-clover.png" alt="frog holding a clover" class="frog-img" />
 
-    <div class="center-content">
-      <img src="beach.svg" alt="beach-illu" class="logo" />
-    </div>
+        <div class="hero-text">
+          <h1>Maria León Campos</h1>
+          <p class="subtitle">Software Systems @ SFU</p>
+        </div>
+      </div>
+    </section>
 
-    <div class="updates">
-      <div class="updates-title">Updates</div>
-      <div class="update-detail">03.23.25 - portfolio birth !!</div>
-    </div>    
+    <section id="about">
+      <!-- paste your about section here -->
+    </section>
+
+    <section id="work">
+      <!-- paste your work cards here -->
+    </section>
+
+    <section id="projects">
+      <!-- paste your project cards here -->
+    </section>
+
+    <section id="contact">
+      <!-- paste your contact section here -->
+    </section>
+  </main>
 </body>
 </html>
