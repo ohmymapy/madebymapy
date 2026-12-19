@@ -318,9 +318,16 @@
 
 .work-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 60px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 36px;
   align-items: stretch;
+}
+
+@media (max-width: 1400px) {
+  .work-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 48px;
+  }
 }
 
 .work-card {
@@ -338,7 +345,8 @@
   background-color: #dfe8ad;
   color: var(--dark-green);
   border-radius: 999px;
-  padding: 8px 24px;
+  padding: 8px 18px;
+  white-space: nowrap;
   font-size: 30px;
   margin-bottom: 34px;
 }
@@ -891,6 +899,18 @@
             <span>UX</span>
             <span>Stakeholder Management</span>
             <span>Team Leadership</span>
+          </div>
+        </article>
+
+        <article class="work-card">
+          <div class="date-pill">Oct - Dec 2026</div>
+          <img src="rooted-gatherings.png" alt="Rooted Gatherings logo" class="work-logo" />
+          <h3>Backend Developer</h3>
+
+          <div class="skill-pills">
+            <span>SQL</span>
+            <span>Drizzle ORM</span>
+            <span>REST API Design</span>
           </div>
         </article>
       </div>
